@@ -1,0 +1,16 @@
+.git
+.github
+data
+__pycache__
+*.pyc
+.env
+terraform/.terraform
+terraform/.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+function.zip
+README.md
+docker-compose.yml
+scripts

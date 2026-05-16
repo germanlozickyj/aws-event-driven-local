@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Floci Demo — S3 → SQS → Lambda → DynamoDB</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <p class="eyebrow">Local AWS</p>
+    <h1>S3 → SQS → Lambda → DynamoDB</h1>
+    <p class="lede">
+      A classic event-driven pipeline running end-to-end on
+      <a href="https://github.com/floci-io/floci" target="_blank" rel="noopener">Floci</a>.
+      Drop a file — it uploads straight to S3 via a presigned URL, and the
+      Lambda writes the result back into DynamoDB.
+    </p>
+  </header>
+
+  <main>
+    <section class="pipeline" aria-label="Pipeline stages">
+      <ol class="rail">
+        <li class="stage">
+          <span class="stage-index">01</span>
+          <span class="stage-name">S3</span>
+          <span class="stage-role">presigned PUT</span>
+        </li>
+        <li class="stage">
+          <span class="stage-index">02</span>
+          <span class="stage-name">SQS</span>
+          <span class="stage-role">bucket notification</span>
+        </li>
+        <li class="stage">
+          <span class="stage-index">03</span>
+          <span class="stage-name">Lambda</span>
+          <span class="stage-role">event source mapping</span>
+        </li>
+        <li class="stage">
+          <span class="stage-index">04</span>
+          <span class="stage-name">DynamoDB</span>
+          <span class="stage-role">processed_files</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="uploader" aria-labelledby="drop-heading">
+      <h2 id="drop-heading" class="visually-hidden">Upload a file</h2>
+
+      <div
+        id="dropzone"
+        class="dropzone"
+        role="button"
+        tabindex="0"
+        aria-label="Drag a file here or press Enter to browse"
+      >
+        <div class="dropzone-mark" aria-hidden="true">↑</div>
+        <p class="dropzone-title">Drag &amp; drop a file</p>
+        <p class="dropzone-hint">
+          or <span class="link-like">browse</span> — it goes straight to S3
+        </p>
+        <input id="file-input" type="file" multiple hidden />
+      </div>
+    </section>
+
+    <section class="results" aria-labelledby="results-heading">
+      <div class="results-head">
+        <h2 id="results-heading">Uploads</h2>
+        <span id="results-count" class="results-count">0 files</span>
+      </div>
+
+      <p id="empty-state" class="empty-state">
+        Nothing yet. The list fills in as files move through the pipeline.
+      </p>
+
+      <ul id="file-list" class="file-list"></ul>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <span>Floci is MIT-licensed.</span>
+    <a href="https://github.com/floci-io/floci" target="_blank" rel="noopener">
+      github.com/floci-io/floci
+    </a>
+  </footer>
+
+  <!-- Row template, cloned per upload. -->
+  <template id="file-row-template">
+    <li class="file-row" data-status="PENDING">
+      <div class="file-thumb" aria-hidden="true">
+        <img class="file-thumb-img" alt="" />
+      </div>
+      <div class="file-meta">
+        <span class="file-name"></span>
+        <span class="file-sub">
+          <span class="file-size"></span>
+          <span class="file-dot" aria-hidden="true">·</span>
+          <span class="file-time">waiting for Lambda…</span>
+        </span>
+      </div>
+      <span class="badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span class="badge-label">PENDING</span>
+      </span>
+    </li>
+  </template>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

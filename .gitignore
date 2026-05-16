@@ -1,0 +1,20 @@
+# Build artifact produced by scripts/package_lambda.sh
+function.zip
+
+# Floci persistent storage (FLOCI_STORAGE_MODE=hybrid flushes here)
+data/
+
+# Local environment
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Terraform
+terraform/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+*.lock.hcl
